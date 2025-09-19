@@ -1,6 +1,10 @@
 import { useState } from "react";
 
-const Country = ({ country, handleVisitedCountries }) => {
+const Country = ({
+  country,
+  handleVisitedCountries,
+  handleAddVisitedFlags,
+}) => {
   const [visited, setVisited] = useState(false);
 
   const handleButton = () => {
@@ -30,6 +34,13 @@ const Country = ({ country, handleVisitedCountries }) => {
       <p>{country.area.area > 500000 ? "Big Country" : "Small Country"}</p>
       <button onClick={handleButton} className="mt-5 ">
         {visited ? "Visited" : "Not Visited"}
+      </button>
+      <button
+        onClick={() => {
+          handleAddVisitedFlags(country.flags.flags.png);
+        }}
+      >
+        Add flag
       </button>
     </div>
   );
